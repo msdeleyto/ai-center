@@ -1,0 +1,31 @@
+model_list:
+  - model_name: openai/*
+    litellm_params:
+      model: openai/*
+      api_base: http://llamacpp:11434/v1
+      api_key: "not-needed"
+
+  - model_name: opencode-gpt-5.4-mini
+    litellm_params:
+      model: openai/gpt-5.4-mini
+      api_base: https://opencode.ai/zen/v1
+      api_key: os.environ/OPENCODE_API_KEY
+
+mcp_servers:
+  context7:
+    url: "https://mcp.context7.com/mcp"
+    transport: "http"
+    description: "Context7 MCP Server"
+    auth_type: "api_key"
+    auth_value: os.environ/CONTEXT7_API_KEY
+
+litellm_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  check_provider_endpoint: True
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  save_logs: True
+  store_logs: True
+  response_history: True
+  logging_callback: ["litellm._logging"]

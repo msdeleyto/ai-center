@@ -1,0 +1,45 @@
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan
+    environment:
+      LD_LIBRARY_PATH: /app
+      LLAMA_ARG_MODELS_DIR: /data
+      LLAMA_ARG_PORT: 11434
+      LLAMA_ARG_HOST: 0.0.0.0
+      LLAMA_ARG_CTX_SIZE: 32768
+      LLAMA_ARG_N_GPU_LAYERS: 999
+      LLAMA_ARG_FLASH_ATTN: on
+      # LLAMA_ARG_BATCH_SIZE: 512
+      # LLAMA_ARG_UBATCH_SIZE: 512
+      LLAMA_ARG_CACHE_TYPE_K: q4_0
+      LLAMA_ARG_CACHE_TYPE_V: q4_0
+      LLAMA_ARG_MODELS_MAX: 1
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ~/ai/models:/data
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    ipc: host
+
+  litellm:
+    image: ghcr.io/berriai/litellm:1.86.0
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml
+    env_file: .env
+    environment:
+      STORE_MODEL_IN_DB: true
+    command: --config /app/config.yaml
+    depends_on:
+      - llamacpp
