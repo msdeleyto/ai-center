@@ -1,4 +1,4 @@
-# AI‑Control
+# AI‑Center
 
 ## What is this?
 A lightweight Docker‑Compose stack that runs a GPU‑accelerated LLaMA server (`llamacpp`) and a LLM‑gateway (`litellm`) that forwards requests to the server and exposes an OpenAI‑compatible API. Models placed in `~/ai/models` are automatically detected by litellm when `check_provider_endpoint: True` is set.
